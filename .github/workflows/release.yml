@@ -1,0 +1,40 @@
+name: Build LectureDigest.exe
+
+# Every push to main checks that the exe builds. Pushing a tag like v1.0.0
+# also publishes it as a GitHub Release.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: launcher/go.mod
+      - name: Build the Windows exe (embeds the Python app)
+        working-directory: launcher
+        run: |
+          mkdir -p app && cp ../lecture_digest.py ../gui.py ../requirements.txt app/
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o ../LectureDigest.exe .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LectureDigest
+          path: LectureDigest.exe
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Lecture Digest ${{ github.ref_name }}
+          files: LectureDigest.exe
+          body: |
+            **Windows 10/11 with an NVIDIA graphics card:** download **LectureDigest.exe** below and double-click it.
+            Windows may say "Windows protected your PC" because the app isn't code-signed: click **More info → Run anyway**.
+            The first start downloads what it needs (about 2 GB, 10–30 minutes); later starts take a few seconds.

@@ -18,7 +18,7 @@ video ends up as a few GB of digests.
 
 ## Easy way (Windows): LectureDigest.exe
 
-1. Double-click **LectureDigest.exe**. Windows may say *"Windows protected your PC"*
+1. Download **LectureDigest.exe** from the latest [release](https://github.com/forsakenstudioz/VideoAnalyser/releases/latest) and double-click it. Windows may say *"Windows protected your PC"*
    because the app is new and unsigned: click **More info → Run anyway**.
 2. The first time, a black window downloads and installs everything it needs
    (Python, FFmpeg, the speech and OCR packages: about 2 GB, 10–30 minutes).
